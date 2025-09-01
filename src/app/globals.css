@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans-serif);
+  --font-mono: var(--font-geist-mono);
+  --color-primary: #d9f8d9;
+  --color-secondary: #66cc99;
+  --color-tertiary: #395B50;
+  --color-four: #203354;
+  --color-cream: #faf0e6;
+  --color-lightgreen: rgb(204, 250, 220);
+  --color-two: #A3C9A8;
+  --color-one: #DDD8C4;
+  --color-three: #84B59F;
+  --color-four2: #69A297;
+  --color-five: #50808E; 
+
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  color: #71a695;
+
+}
+
+.bg-lightModeGradient {
+    background-image: radial-gradient(80% 80% at 50% -20%, rgb(217, 248, 217), #d9f8d9);
+}
+
+.bg-lightModeBg {
+    --tw-bg-opacity: 1;
+    background-color: rgb(245 245 245 / var(--tw-bg-opacity));
+}
+
+.transition-colors {
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 0.15s;
+}
+
+@keyframes gradient-slide {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient {
+  background-size: 400% 400%;
+  animation: gradient-slide 5s ease infinite;
+}
+
+.animate-blink {
+  display: inline-block;
+  width: 1ch;
+  animation: blink 530ms step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.cardcolortext {
+  color: #5D8B7F;
+}
+
+.slick-slide > div {
+  margin: 0 10px;
+  overflow: visible !important;
+}
+
+.rotatesmall {
+  transform: rotate(8deg);
+}
+
+.h1color {
+  color: #203354;
+}
+
+@layer utilities {
+  @keyframes float-up {
+    0% {
+      bottom: -8vh;
+      opacity: 0;
+    }
+    50% {
+      opacity: 0.7;
+    }
+    100% {
+      bottom: 100vh;
+      opacity: 0;
+    }
+  }
+  .animate-float-up {
+    animation: float-up 12s ease-in-out infinite;
+    opacity: 0;
+  }
+}
